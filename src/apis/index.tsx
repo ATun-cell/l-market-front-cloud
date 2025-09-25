@@ -5,10 +5,11 @@ const apiHostUrl = process.env.API_HOST_URL ? process.env.API_HOST_URL : "https:
  * 装配抽奖
  * @param activityId
  */
-export const activityStrategyArmory = (activityId?: number) => {
+export const activityStrategyArmory = (activityId?: number, token?: string) => {
     return fetch(`${apiHostUrl}/api/v1/raffle/activity/armory?activityId=${activityId}`, {
         method: 'GET',
         headers: {
+            "Authorization": `Bearer ${token}`,
             'Content-Type': 'application/json'
         }
     })
@@ -18,12 +19,14 @@ export const activityStrategyArmory = (activityId?: number) => {
  * 查询抽奖奖品列表
  * @param userId 用户ID
  * @param activityId 用户ID
+ * @param token
  */
-export const queryRaffleAwardList = (userId?: string, activityId?: number) => {
+export const queryRaffleAwardList = (userId?: string, activityId?: number, token?: string) => {
     try {
         return fetch(`${apiHostUrl}/api/v1/raffle/strategy/query_raffle_award_list`, {
             method: 'POST',
             headers: {
+                "Authorization": `Bearer ${token}`,
                 'Content-Type': 'application/json'
             },
             body: JSON.stringify({
@@ -44,12 +47,14 @@ export const queryRaffleAwardList = (userId?: string, activityId?: number) => {
  * 抽奖接口
  * @param userId 用户ID
  * @param activityId 用户ID
+ * @param token
  */
-export const draw = (userId?: string, activityId?: number) => {
+export const draw = (userId?: string, activityId?: number, token?: string) => {
     try {
         return fetch(`${apiHostUrl}/api/v1/raffle/activity/draw`, {
             method: 'POST',
             headers: {
+                "Authorization": `Bearer ${token}`,
                 'Content-Type': 'application/json;charset=utf-8'
             },
             body: JSON.stringify({
@@ -70,12 +75,14 @@ export const draw = (userId?: string, activityId?: number) => {
  * 查询账户额度
  * @param userId        用户ID
  * @param activityId    活动ID
+ * @param token
  */
-export const queryUserActivityAccount = (userId?: string, activityId?: number) => {
+export const queryUserActivityAccount = (userId?: string, activityId?: number, token?: String) => {
     try {
         return fetch(`${apiHostUrl}/api/v1/raffle/activity/query_user_activity_account`, {
             method: 'POST',
             headers: {
+                "Authorization": `Bearer ${token}`,
                 'Content-Type': 'application/json;charset=utf-8'
             },
             body: JSON.stringify({
@@ -95,12 +102,14 @@ export const queryUserActivityAccount = (userId?: string, activityId?: number) =
 /**
  * 日历签到返利接口
  * @param userId
+ * @param token
  */
-export const calendarSignRebate = (userId?: string) => {
+export const calendarSignRebate = (userId?: string, token?: string) => {
     try {
         return fetch(`${apiHostUrl}/api/v1/raffle/activity/calendar_sign_rebate?userId=${userId}`, {
             method: 'POST',
             headers: {
+                "Authorization": `Bearer ${token}`,
                 'Content-Type': 'application/x-www-form-urlencoded'
             }
         })
@@ -117,11 +126,12 @@ export const calendarSignRebate = (userId?: string) => {
  * 判断是否签到接口
  * @param userId
  */
-export const isCalendarSignRebate = (userId?: string) => {
+export const isCalendarSignRebate = (userId?: string, token?: string) => {
     try {
         return fetch(`${apiHostUrl}/api/v1/raffle/activity/is_calendar_sign_rebate?userId=${userId}`, {
             method: 'POST',
             headers: {
+                "Authorization": `Bearer ${token}`,
                 'Content-Type': 'application/x-www-form-urlencoded'
             }
         })
@@ -139,11 +149,12 @@ export const isCalendarSignRebate = (userId?: string) => {
  * @param userId        用户ID
  * @param activityId    活动ID
  */
-export const queryRaffleStrategyRuleWeight = (userId?: string, activityId?: number) => {
+export const queryRaffleStrategyRuleWeight = (userId?: string, activityId?: number, token?: string) => {
     try {
         return fetch(`${apiHostUrl}/api/v1/raffle/strategy/query_raffle_strategy_rule_weight`, {
             method: 'POST',
             headers: {
+                "Authorization": `Bearer ${token}`,
                 'Content-Type': 'application/json;charset=utf-8'
             },
             body: JSON.stringify({
@@ -160,11 +171,12 @@ export const queryRaffleStrategyRuleWeight = (userId?: string, activityId?: numb
     }
 }
 
-export const queryUserCreditAccount = (userId?: string)=>{
+export const queryUserCreditAccount = (userId?: string, token?: string)=>{
     try {
         return fetch(`${apiHostUrl}/api/v1/raffle/activity/query_user_credit_account?userId=${userId}`, {
             method: 'POST',
             headers: {
+                "Authorization": `Bearer ${token}`,
                 'Content-Type': 'application/x-www-form-urlencoded'
             }
         })
@@ -177,11 +189,12 @@ export const queryUserCreditAccount = (userId?: string)=>{
     }
 }
 
-export const querySkuProductListByActivityId = (activityId?: number)=>{
+export const querySkuProductListByActivityId = (activityId?: number, token?: string)=>{
     try {
         return fetch(`${apiHostUrl}/api/v1/raffle/activity/query_sku_product_list_by_activity_id?activityId=${activityId}`, {
             method: 'POST',
             headers: {
+                "Authorization": `Bearer ${token}`,
                 'Content-Type': 'application/x-www-form-urlencoded'
             }
         })
@@ -194,11 +207,12 @@ export const querySkuProductListByActivityId = (activityId?: number)=>{
     }
 }
 
-export const creditPayExchangeSku = (userId?: string, sku?: number) => {
+export const creditPayExchangeSku = (userId?: string, sku?: number, token?: string) => {
     try {
         return fetch(`${apiHostUrl}/api/v1/raffle/activity/credit_pay_exchange_sku`, {
             method: 'POST',
             headers: {
+                "Authorization": `Bearer ${token}`,
                 'Content-Type': 'application/json;charset=utf-8'
             },
             body: JSON.stringify({
@@ -214,6 +228,7 @@ export const creditPayExchangeSku = (userId?: string, sku?: number) => {
             "}");
     }
 }
+
 
 
 

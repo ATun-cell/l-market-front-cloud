@@ -1,15 +1,15 @@
 import {queryRaffleStrategyRuleWeight} from "@/apis";
 import {useEffect, useState} from "react";
 import {StrategyRuleWeightVO} from "@/types/StrategyRuleWeightVO";
-
+import { useAuth } from "@/app/context/AuthContext";
 // @ts-ignore
 export function StrategyRuleWeight({refresh}) {
-
+    const { authed, username, token } = useAuth();
     const [strategyRuleWeightVOList, setStrategyRuleWeightVOList] = useState<StrategyRuleWeightVO[]>([]);
 
     const queryRaffleStrategyRuleWeightHandle = async () => {
-        const queryParams = new URLSearchParams(window.location.search);
-        const result = await queryRaffleStrategyRuleWeight(String(queryParams.get('userId')), Number(queryParams.get('activityId')));
+        const activityId = 100301
+        const result = await queryRaffleStrategyRuleWeight(username, activityId, token);
         const {code, info, data}: { code: string; info: string; data: StrategyRuleWeightVO[] } = await result.json();
 
         if (code != "0000") {
@@ -67,9 +67,10 @@ export function StrategyRuleWeight({refresh}) {
     };
 
     useEffect(() => {
+        if (!authed) return;
         queryRaffleStrategyRuleWeightHandle().then(r => {
         });
-    }, [refresh])
+    }, [authed, refresh])
 
     return (
         <>

@@ -1,20 +1,15 @@
 import {calendarSignRebate, isCalendarSignRebate, queryUserActivityAccount, queryUserCreditAccount} from "@/apis";
 import React, {useEffect, useState} from "react";
 import {UserActivityAccountVO} from "@/types/UserActivityAccountVO";
-
+import { useAuth } from "@/app/context/AuthContext";
 // @ts-ignore
 export function MemberCard({allRefresh}) {
+    const { authed, username, token } = useAuth();
     const [refresh, setRefresh] = useState(0);
 
     const [dayCount, setDayCount] = useState(0)
     const [creditAmount, setCreditAmount] = useState(0)
     const [sign, setSign] = useState(false);
-
-    const [userId, setUserId] = useState('');
-
-    const getParams = async () => {
-        setUserId(String(new URLSearchParams(window.location.search).get('userId')));
-    }
 
     const handleRefresh = () => {
         setRefresh(refresh + 1)
@@ -28,8 +23,8 @@ export function MemberCard({allRefresh}) {
         + ('0' + currentDate.getDate()).slice(-2) + '日';
 
     const queryUserActivityAccountHandle = async () => {
-        const queryParams = new URLSearchParams(window.location.search);
-        const result = await queryUserActivityAccount(String(queryParams.get('userId')), Number(queryParams.get('activityId')));
+        const activityId = 100301
+        const result = await queryUserActivityAccount(username, activityId, token);
         // 查询账户数据
         const {code, info, data}: { code: string; info: string; data: UserActivityAccountVO } = await result.json();
 
@@ -43,8 +38,7 @@ export function MemberCard({allRefresh}) {
     }
 
     const queryUserCreditAccountHandle = async () => {
-        const queryParams = new URLSearchParams(window.location.search);
-        const result = await queryUserCreditAccount(String(queryParams.get('userId')));
+        const result = await queryUserCreditAccount(username, token);
         const {code, info, data}: { code: string; info: string; data: number } = await result.json();
 
         if (code != "0000") {
@@ -61,8 +55,7 @@ export function MemberCard({allRefresh}) {
             window.alert("今日已签到！")
             return;
         }
-        const queryParams = new URLSearchParams(window.location.search);
-        const result = await calendarSignRebate(String(queryParams.get('userId')));
+        const result = await calendarSignRebate(username, token);
         const {code, info}: { code: string; info: string; } = await result.json();
 
         if (code != "0000" && code != "0003") {
@@ -83,8 +76,7 @@ export function MemberCard({allRefresh}) {
 
     const isCalendarSignRebateHandle = async () => {
 
-        const queryParams = new URLSearchParams(window.location.search);
-        const result = await isCalendarSignRebate(String(queryParams.get('userId')));
+        const result = await isCalendarSignRebate(username, token);
         const {code, info, data}: { code: string; info: string; data: boolean } = await result.json();
 
         if (code != "0000") {
@@ -97,8 +89,7 @@ export function MemberCard({allRefresh}) {
 
 
     useEffect(() => {
-        getParams().then(r => {
-        });
+        if (!authed) return;
 
         queryUserActivityAccountHandle().then(r => {
         });
@@ -108,7 +99,7 @@ export function MemberCard({allRefresh}) {
 
         isCalendarSignRebateHandle().then(r => {
         });
-    }, [refresh, allRefresh])
+    }, [authed, refresh, allRefresh])
 
     return (
         <>
@@ -153,7 +144,7 @@ export function MemberCard({allRefresh}) {
                 </button>
                 <div
                     className="absolute top-4 right-4 bg-white bg-opacity-20 text-white font-bold py-1 px-3 rounded-full shadow-md">
-                    id: {userId}
+                    id: {username}
                 </div>
             </div>
 

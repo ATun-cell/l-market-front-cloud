@@ -1,12 +1,13 @@
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 import './globals.css'
+import { AuthProvider } from "@/app/context/AuthContext";
 
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: '小傅哥 - 抽奖 - 大营销平台展示',
-  description: '星球「码农会锁」第8个实战项目',
+  title: '抽奖 - 营销平台展示',
+  description: 'by Atun',
 }
 
 export default function RootLayout({
@@ -14,9 +15,11 @@ export default function RootLayout({
 }: {
   children: React.ReactNode
 }) {
-  return (
-    <html lang="en">
-      <body className={inter.className}>{children}</body>
-    </html>
-  )
+    return (
+        <html lang="zh">
+        <body>
+        <AuthProvider>{children}</AuthProvider>
+        </body>
+        </html>
+    );
 }

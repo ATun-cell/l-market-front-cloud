@@ -1,21 +1,34 @@
 import {activityStrategyArmory} from "@/apis";
-
+import { useAuth } from "@/app/context/AuthContext";
+import {useState} from "react";
 export function StrategyArmory() {
+    const activityId = 100301
+    const { authed, username, token } = useAuth();
+    const [loading, setLoading] = useState(false);
     const strategyArmoryHandle = async () => {
-        const queryParams = new URLSearchParams(window.location.search);
-        const activityId = Number(queryParams.get('activityId'));
-        if (!activityId){
-            window.alert("请在请求地址中，配置 activityId 值，如：http://big-market.gaga.plus/?userId=xiaofuge&activityId=100301")
-            return;
-        }
-        const res = await activityStrategyArmory(activityId);
-        const {code, info} = await res.json();
-        if (code != "0000") {
-            window.alert("抽奖活动策略装配失败 code:" + code + " info:" + info)
-            return;
-        }
 
-        window.alert("装配完成，开始体验吧!")
+        if (!authed) {
+            window.alert("请先登录再操作！");
+            return;
+        }
+        if (loading) return; // 防止重复点击
+        setLoading(true);
+        try {
+            const res = await activityStrategyArmory(activityId, token);
+            const { code, info }: { code: string; info: string } = await res.json();
+
+            if (code !== "0000") {
+                window.alert("策略装配失败 ❌ code:" + code + " info:" + info);
+                return;
+            }
+
+            window.alert("✅ 策略装配完成，开始体验吧！");
+        } catch (err) {
+            console.error("strategyArmoryHandle error:", err);
+            window.alert("请求异常，请稍后再试！");
+        } finally {
+            setLoading(false);
+        }
     }
 
     return (

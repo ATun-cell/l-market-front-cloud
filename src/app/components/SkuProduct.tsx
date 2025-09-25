@@ -1,15 +1,14 @@
 import {useEffect, useState} from "react";
 import {SkuProductResponseDTO} from "@/types/SkuProductResponseDTO";
 import {creditPayExchangeSku, querySkuProductListByActivityId} from "@/apis";
-
+import { useAuth } from "@/app/context/AuthContext";
 // @ts-ignore
 export function SkuProduct({handleRefresh}) {
     const [SkuProductResponseDTOList, setSkuProductResponseDTOList] = useState<SkuProductResponseDTO[]>([]);
-
+    const { authed, username, token } = useAuth();
     const querySkuProductListByActivityIdHandle = async () => {
-        const queryParams = new URLSearchParams(window.location.search);
-        const result = await querySkuProductListByActivityId(Number(queryParams.get('activityId')));
-
+        const activityId = 100301
+        const result = await querySkuProductListByActivityId(activityId, token);
         const {code, info, data}: { code: string; info: string; data: SkuProductResponseDTO[] } = await result.json();
 
         if (code != "0000") {
@@ -20,8 +19,7 @@ export function SkuProduct({handleRefresh}) {
     }
 
     const creditPayExchangeSkuHandle = async (sku: number) => {
-        const queryParams = new URLSearchParams(window.location.search);
-        const result = await creditPayExchangeSku(String(queryParams.get('userId')), sku);
+        const result = await creditPayExchangeSku(username, sku, token);
         const {code, info, data}: { code: string; info: string; data: boolean } = await result.json();
 
         if (code != "0000") {
@@ -39,9 +37,10 @@ export function SkuProduct({handleRefresh}) {
     }
 
     useEffect(() => {
+        if (!authed) return;
         querySkuProductListByActivityIdHandle().then(r => {
         });
-    }, [])
+    }, [authed])
 
     return (
         <>

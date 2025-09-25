@@ -1,1 +1,1 @@
-docker build -t fuzhengwei/big-market-front-app:4.1 .
+docker build -t atun/l-market-front-app:1.0 .
